@@ -1,32 +1,22 @@
-public class Solution {
-    public static String removeDuplicates(String s) {
+import java.util.Stack;
+
+class Solution {
+    public String removeDuplicates(String s) {
         Stack<Character> st = new Stack<>();
-        StringBuilder result = new StringBuilder("");
+        StringBuilder result = new StringBuilder();
 
         for (int i = 0; i < s.length(); i++) {
-            if (st.empty()) {
-                st.push(s.charAt(i));
-                continue;
-            }
-            if (st.peek() == s.charAt(i)) {
+            char c = s.charAt(i);
+            if (!st.empty() && st.peek() == c) {
                 st.pop();
-                continue;
+            } else {
+                st.push(c);
             }
-            st.push(s.charAt(i));
         }
+
         while (!st.empty()) {
-            result.append(st.peek());
-            st.pop();
+            result.append(st.pop());
         }
-        result.reverse();
-        return result.toString();
+        return result.reverse().toString();
     }
-
-    public static void main(String[] agrs) {
-        String s = "azxxzy";
-
-        System.out.println("Removed all Adjacent: " + removeDuplicates(s));
-
-    }
-
 }
